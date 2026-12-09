@@ -1,0 +1,12 @@
+{
+  "name": "video-editor-kit-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "video-editor-kit skill 的 Node 執行環境：渲染引擎（render_plan.mts）、素材分析（analyze.mts）、簡轉繁（to_tw.mjs）。ffmpeg-static 內含 libass，字幕字卡靠它燒錄。",
+  "dependencies": {
+    "ffmpeg-static": "5.3.0",
+    "opencc-js": "1.4.0",
+    "tsx": "4.23.0",
+    "zod": "3.25.76"
+  }
+}

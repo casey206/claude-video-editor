@@ -1,0 +1,1202 @@
+{
+  "_doc": "字幕 / 字卡風格系統。TS 渲染（app/engine/render/subtitle.ts）、CapCut 匯出（tools/export_capcut.py）、封面（tools/cover.py）共用。尺寸一律是『畫布高的比例』，位置 anchor=top|center|bottom + margin=離該邊的比例。顏色 #RRGGBB。box=底框色（null=無底框，改用 stroke 描邊）。來源：拆解 百靈果/一盞/HOOK/阿滴/Kusdream/壹加壹 + whatsub 英雄牆。",
+  "fonts_dir": "kit/assets/fonts",
+  "fonts": {
+    "rounded": {
+      "family": "GenSenRounded2 TW",
+      "file": "GenSenRounded2TW-B.otf",
+      "weight": 700,
+      "role": "萬用字幕：圓黑，親切不廉價（百靈果/HOOK/阿滴同類）"
+    },
+    "rounded-medium": {
+      "family": "GenSenRounded2 TW",
+      "file": "GenSenRounded2TW-M.otf",
+      "weight": 500,
+      "role": "細一點的圓黑：質感旅拍旁白字幕（wow4ivan 型，無底框＋柔和暗邊）"
+    },
+    "rounded-heavy": {
+      "family": "GenSenRounded2 TW",
+      "file": "GenSenRounded2TW-H.otf",
+      "weight": 900,
+      "role": "字卡 / 強調：最粗圓黑"
+    },
+    "gothic-bold": {
+      "family": "Noto Sans CJK TC",
+      "file": "NotoSansCJKtc-Bold.otf",
+      "weight": 700,
+      "role": "一盞流紅底白字（配 italic）"
+    },
+    "gothic-black": {
+      "family": "Noto Sans CJK TC",
+      "file": "NotoSansCJKtc-Black.otf",
+      "weight": 900,
+      "role": "封面大標 / 超大衝擊字卡"
+    },
+    "serif-black": {
+      "family": "Noto Serif CJK TC",
+      "file": "NotoSerifCJKtc-Black.otf",
+      "weight": 900,
+      "role": "紀錄片 / 知識型標題、書法感"
+    },
+    "kai": {
+      "family": "LXGW WenKai TC",
+      "file": "LXGWWenKaiTC-Medium.ttf",
+      "weight": 500,
+      "role": "文青楷體：引言、旁白、片尾"
+    },
+    "huninn": {
+      "family": "jf-openhuninn-2.1",
+      "file": "jf-openhuninn-2.1.ttf",
+      "weight": 400,
+      "role": "粉圓：可愛 / 生活感（whatsub 熱門）"
+    },
+    "iansui": {
+      "family": "Iansui",
+      "file": "Iansui-Regular.ttf",
+      "weight": 400,
+      "role": "芫荽手寫：日記感、旅拍"
+    },
+    "marker": {
+      "family": "LXGW Marker Gothic",
+      "file": "LXGWMarkerGothic-Regular.ttf",
+      "weight": 400,
+      "role": "麥克筆：綜藝爆點、吐槽"
+    },
+    "handwrite": {
+      "family": "ChenYuluoyan 2.0",
+      "file": "ChenYuluoyan-2.0-Thin.ttf",
+      "weight": 300,
+      "role": "辰宇落雁：情緒句、片尾感謝"
+    },
+    "yozai": {
+      "family": "Yozai",
+      "file": "Yozai-Medium.ttf",
+      "weight": 500,
+      "role": "悠哉：圓潤手寫"
+    },
+    "number": {
+      "family": "Anton",
+      "file": "Anton-Regular.ttf",
+      "weight": 400,
+      "role": "數字 / 英文展示（封面『200天』『72H』）"
+    },
+    "number-alt": {
+      "family": "Bebas Neue",
+      "file": "BebasNeue-Regular.ttf",
+      "weight": 400,
+      "role": "數字 / 英文（窄體）"
+    }
+  },
+  "palette": {
+    "white": "#FFFFFF",
+    "black": "#000000",
+    "ink": "#111111",
+    "yellow": "#FFE600",
+    "gold": "#FFD23F",
+    "red": "#E62E2E",
+    "pov-red": "#D7262C",
+    "green": "#39FF14",
+    "mint": "#7AB479",
+    "blue": "#004CFF",
+    "sky": "#4FC3F7",
+    "pink": "#FF6FB5",
+    "orange": "#FF7A1A",
+    "cream": "#F2EBDC",
+    "box-dark": "#000000",
+    "box-dark-alpha": 0.72
+  },
+  "themes": {
+    "podcast-clean": {
+      "label": "百靈果流：白字黑邊圓黑、置中偏下、關鍵字黃、開頭問題卡",
+      "use_for": "談話 / podcast / 訪談剪成的短影音；兩人以上對話",
+      "subtitle": {
+        "font": "rounded",
+        "size": 0.042,
+        "color": "#FFFFFF",
+        "stroke": "#000000",
+        "stroke_w": 0.1,
+        "shadow": 0.04,
+        "box": null,
+        "anchor": "bottom",
+        "margin": 0.2,
+        "maxChars": 12,
+        "emphasis_color": "#FFE600",
+        "emphasis_scale": 1.0
+      },
+      "sub": {
+        "font": "rounded",
+        "size": 0.028,
+        "color": "#FFFFFF",
+        "stroke": "#000000",
+        "stroke_w": 0.08,
+        "box": null,
+        "gap": 0.006,
+        "opacity": 0.9
+      },
+      "cards": {
+        "hook-header": {
+          "font": "rounded-heavy",
+          "size": 0.036,
+          "color": "#111111",
+          "box": "#FFFFFF",
+          "box_alpha": 0.95,
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.18,
+          "maxChars": 14,
+          "persistent": false
+        },
+        "title": {
+          "font": "rounded-heavy",
+          "size": 0.075,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "shadow": 0.06,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "emphasis": {
+          "font": "rounded-heavy",
+          "size": 0.11,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.1,
+          "shadow": 0.08,
+          "anchor": "center",
+          "margin": 0.0,
+          "pop": true
+        },
+        "footnote": {
+          "font": "rounded",
+          "size": 0.024,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.06,
+          "anchor": "bottom",
+          "margin": 0.165,
+          "opacity": 0.85
+        },
+        "chip": {
+          "font": "rounded",
+          "size": 0.026,
+          "color": "#111111",
+          "box": "#FFFFFF",
+          "box_alpha": 0.92,
+          "pad": 0.45,
+          "anchor": "top",
+          "margin": 0.1,
+          "align": "right"
+        },
+        "name-tag": {
+          "font": "rounded",
+          "size": 0.028,
+          "color": "#FFFFFF",
+          "box": "#000000",
+          "box_alpha": 0.75,
+          "pad": 0.45,
+          "anchor": "bottom",
+          "margin": 0.3,
+          "align": "left"
+        },
+        "chapter": {
+          "font": "rounded-heavy",
+          "size": 0.06,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.1,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "banner": {
+          "font": "rounded-heavy",
+          "size": 0.03,
+          "color": "#111111",
+          "box": "#FFE600",
+          "box_alpha": 1.0,
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.04,
+          "align": "left",
+          "persistent": true
+        },
+        "series": {
+          "font": "serif-black",
+          "size": 0.024,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.05,
+          "anchor": "top",
+          "margin": 0.03,
+          "align": "left",
+          "persistent": true,
+          "opacity": 0.9
+        }
+      }
+    },
+    "pov-red": {
+      "label": "一盞流 v2：H1 黑標籤+紅底黑體正體標題常駐；字幕白字深色圓角底；一次只有一個文字焦點（takeover 放大句 / insert 插卡）",
+      "use_for": "開箱 / 導演 POV / reaction / 觀點型短影音；一個人對鏡頭",
+      "subtitle": {
+        "font": "rounded",
+        "italic": false,
+        "size": 0.044,
+        "color": "#FFFFFF",
+        "box": "#0B0B0B",
+        "box_alpha": 0.72,
+        "pad": 0.55,
+        "stroke": null,
+        "anchor": "bottom",
+        "margin": 0.24,
+        "maxChars": 12,
+        "emphasis_color": "#FFE600",
+        "emphasis_scale": 1.0
+      },
+      "sub": {
+        "font": "rounded",
+        "size": 0.028,
+        "color": "#FFFFFF",
+        "box": "#0B0B0B",
+        "box_alpha": 0.6,
+        "pad": 0.4,
+        "gap": 0.006
+      },
+      "cards": {
+        "hook-header": {
+          "font": "gothic-black",
+          "italic": false,
+          "size": 0.052,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.09,
+          "maxChars": 14,
+          "persistent": true,
+          "label_box": "#111111",
+          "label_color": "#FFFFFF",
+          "label_font": "rounded",
+          "emphasis_color": "#FFE600"
+        },
+        "title": {
+          "font": "gothic-black",
+          "italic": true,
+          "size": 0.075,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "box_alpha": 1.0,
+          "pad": 0.4,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "emphasis": {
+          "font": "gothic-black",
+          "italic": true,
+          "size": 0.12,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "box_alpha": 1.0,
+          "pad": 0.35,
+          "anchor": "center",
+          "margin": 0.0,
+          "pop": true
+        },
+        "footnote": {
+          "font": "kai",
+          "size": 0.026,
+          "color": "#FFFFFF",
+          "box": "#000000",
+          "box_alpha": 0.6,
+          "pad": 0.45,
+          "anchor": "bottom",
+          "margin": 0.19
+        },
+        "chip": {
+          "font": "gothic-bold",
+          "size": 0.026,
+          "color": "#D7262C",
+          "box": "#FFFFFF",
+          "box_alpha": 0.96,
+          "pad": 0.45,
+          "anchor": "top",
+          "margin": 0.22,
+          "align": "right"
+        },
+        "name-tag": {
+          "font": "gothic-bold",
+          "italic": true,
+          "size": 0.028,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "box_alpha": 1.0,
+          "pad": 0.45,
+          "anchor": "bottom",
+          "margin": 0.08,
+          "align": "center"
+        },
+        "chapter": {
+          "font": "number",
+          "size": 0.16,
+          "color": "#FFFFFF",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.06,
+          "shadow": 0.05,
+          "anchor": "center",
+          "sub_font": "rounded-heavy",
+          "sub_scale": 0.26,
+          "sub_color": "#FFE600"
+        },
+        "banner": {
+          "font": "gothic-bold",
+          "italic": true,
+          "size": 0.03,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "box_alpha": 1.0,
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.04,
+          "align": "left",
+          "persistent": true
+        },
+        "series": {
+          "font": "rounded",
+          "size": 0.022,
+          "color": "#FFFFFF",
+          "box": "#111111",
+          "box_alpha": 0.85,
+          "pad": 0.45,
+          "anchor": "top",
+          "margin": 0.03,
+          "align": "left",
+          "persistent": true
+        },
+        "insert": {
+          "font": "gothic-black",
+          "size": 0.075,
+          "color": "#FFFFFF",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.06,
+          "shadow": 0.04,
+          "anchor": "center",
+          "bg": "blur",
+          "dim_alpha": 0.35,
+          "label_color": "#FFE600",
+          "label_font": "rounded-heavy",
+          "sub_font": "rounded",
+          "sub_scale": 0.42,
+          "sub_color": "#FFE600",
+          "line_gap": 2.0,
+          "inactive": {
+            "color": "#8C8C8C",
+            "stroke": "#000000",
+            "stroke_w": 0.04
+          }
+        },
+        "quote": {
+          "font": "serif-black",
+          "size": 0.062,
+          "color": "#FFFFFF",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.05,
+          "shadow": 0.04,
+          "anchor": "center",
+          "pop": true
+        }
+      },
+      "takeover": {
+        "big": {
+          "font": "rounded-heavy",
+          "size": 0.072,
+          "color": "#FFFFFF",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "shadow": 0.05,
+          "anchor": "bottom",
+          "margin": 0.22,
+          "pop": true
+        },
+        "yellow": {
+          "font": "rounded-heavy",
+          "size": 0.078,
+          "color": "#FFE600",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "shadow": 0.05,
+          "anchor": "bottom",
+          "margin": 0.22,
+          "pop": true
+        },
+        "red": {
+          "font": "gothic-black",
+          "size": 0.07,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "pad": 0.42,
+          "stroke": null,
+          "anchor": "bottom",
+          "margin": 0.22,
+          "pop": true
+        },
+        "number": {
+          "font": "number",
+          "size": 0.15,
+          "color": "#FFE600",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.09,
+          "shadow": 0.05,
+          "anchor": "bottom",
+          "margin": 0.2,
+          "pop": true,
+          "emphasis_color": "#FFFFFF"
+        }
+      }
+    },
+    "pov-clean": {
+      "label": "一盞 2026 流（預設）：無底框白色粗斜體標題（黑邊＋陰影、關鍵字黃）；字幕一行一句小底框；放大句小紅框／黃字；朋友台詞淡藍",
+      "use_for": "一人對鏡頭／開箱／生活短影音；不要大色塊底框、不要分段小標時的預設",
+      "subtitle": {
+        "font": "rounded",
+        "italic": false,
+        "size": 0.04,
+        "color": "#FFFFFF",
+        "box": "#0B0B0B",
+        "box_alpha": 0.72,
+        "pad": 0.24,
+        "stroke": null,
+        "anchor": "bottom",
+        "margin": 0.2,
+        "maxChars": 12,
+        "emphasis_color": "#FFE600",
+        "emphasis_scale": 1.0
+      },
+      "sub": {
+        "font": "rounded",
+        "size": 0.028,
+        "color": "#FFFFFF",
+        "box": "#0B0B0B",
+        "box_alpha": 0.6,
+        "pad": 0.4,
+        "gap": 0.006
+      },
+      "cards": {
+        "hook-header": {
+          "font": "gothic-black",
+          "italic": true,
+          "size": 0.058,
+          "color": "#FFFFFF",
+          "box": null,
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.1,
+          "maxChars": 14,
+          "persistent": true,
+          "label_box": "#111111",
+          "label_color": "#FFFFFF",
+          "label_font": "rounded",
+          "emphasis_color": "#FFE600",
+          "stroke": "#000000",
+          "stroke_w": 0.07,
+          "shadow": 0.06
+        },
+        "title": {
+          "font": "gothic-black",
+          "italic": true,
+          "size": 0.075,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "box_alpha": 1.0,
+          "pad": 0.4,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "emphasis": {
+          "font": "gothic-black",
+          "italic": true,
+          "size": 0.12,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "box_alpha": 1.0,
+          "pad": 0.35,
+          "anchor": "center",
+          "margin": 0.0,
+          "pop": true
+        },
+        "footnote": {
+          "font": "kai",
+          "size": 0.026,
+          "color": "#FFFFFF",
+          "box": "#000000",
+          "box_alpha": 0.6,
+          "pad": 0.24,
+          "anchor": "bottom",
+          "margin": 0.19
+        },
+        "chip": {
+          "font": "gothic-bold",
+          "size": 0.026,
+          "color": "#D7262C",
+          "box": "#FFFFFF",
+          "box_alpha": 0.96,
+          "pad": 0.45,
+          "anchor": "top",
+          "margin": 0.22,
+          "align": "right"
+        },
+        "name-tag": {
+          "font": "gothic-bold",
+          "italic": true,
+          "size": 0.028,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "box_alpha": 1.0,
+          "pad": 0.45,
+          "anchor": "bottom",
+          "margin": 0.08,
+          "align": "center"
+        },
+        "chapter": {
+          "font": "number",
+          "size": 0.16,
+          "color": "#FFFFFF",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.06,
+          "shadow": 0.05,
+          "anchor": "center",
+          "sub_font": "rounded-heavy",
+          "sub_scale": 0.26,
+          "sub_color": "#FFE600"
+        },
+        "banner": {
+          "font": "gothic-bold",
+          "italic": true,
+          "size": 0.03,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "box_alpha": 1.0,
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.04,
+          "align": "left",
+          "persistent": true
+        },
+        "series": {
+          "font": "rounded",
+          "size": 0.022,
+          "color": "#FFFFFF",
+          "box": "#111111",
+          "box_alpha": 0.85,
+          "pad": 0.45,
+          "anchor": "top",
+          "margin": 0.03,
+          "align": "left",
+          "persistent": true
+        },
+        "insert": {
+          "font": "gothic-black",
+          "size": 0.075,
+          "color": "#FFFFFF",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.06,
+          "shadow": 0.04,
+          "anchor": "center",
+          "bg": "blur",
+          "dim_alpha": 0.35,
+          "label_color": "#FFE600",
+          "label_font": "rounded-heavy",
+          "sub_font": "rounded",
+          "sub_scale": 0.42,
+          "sub_color": "#FFE600",
+          "line_gap": 2.0,
+          "inactive": {
+            "color": "#8C8C8C",
+            "stroke": "#000000",
+            "stroke_w": 0.04
+          }
+        },
+        "quote": {
+          "font": "serif-black",
+          "size": 0.062,
+          "color": "#FFFFFF",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.05,
+          "shadow": 0.04,
+          "anchor": "center",
+          "pop": true
+        }
+      },
+      "takeover": {
+        "big": {
+          "font": "rounded-heavy",
+          "size": 0.062,
+          "color": "#FFFFFF",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "shadow": 0.05,
+          "anchor": "bottom",
+          "margin": 0.2,
+          "pop": true
+        },
+        "yellow": {
+          "font": "rounded-heavy",
+          "size": 0.066,
+          "color": "#FFE600",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "shadow": 0.05,
+          "anchor": "bottom",
+          "margin": 0.2,
+          "pop": true
+        },
+        "red": {
+          "font": "gothic-black",
+          "size": 0.058,
+          "color": "#FFFFFF",
+          "box": "#D7262C",
+          "pad": 0.24,
+          "stroke": null,
+          "anchor": "bottom",
+          "margin": 0.2,
+          "pop": true
+        },
+        "number": {
+          "font": "number",
+          "size": 0.15,
+          "color": "#FFE600",
+          "box": null,
+          "stroke": "#000000",
+          "stroke_w": 0.09,
+          "shadow": 0.05,
+          "anchor": "bottom",
+          "margin": 0.2,
+          "pop": true,
+          "emphasis_color": "#FFFFFF"
+        }
+      }
+    },
+    "vlog-pop": {
+      "label": "HOOK / 阿滴流：白字黑邊、情緒句放大變色配 emoji、紅字註腳、精彩預告黃條",
+      "use_for": "旅遊 / 生活 vlog 長片與其精華短片；有旁白或對鏡頭",
+      "subtitle": {
+        "font": "rounded",
+        "size": 0.04,
+        "color": "#FFFFFF",
+        "stroke": "#000000",
+        "stroke_w": 0.11,
+        "shadow": 0.05,
+        "box": null,
+        "anchor": "bottom",
+        "margin": 0.06,
+        "maxChars": 16,
+        "emphasis_color": "#FFE600",
+        "emphasis_scale": 1.15
+      },
+      "sub": {
+        "font": "rounded",
+        "size": 0.026,
+        "color": "#FFFFFF",
+        "stroke": "#000000",
+        "stroke_w": 0.08,
+        "box": null,
+        "gap": 0.006,
+        "opacity": 0.9
+      },
+      "cards": {
+        "hook-header": {
+          "font": "rounded-heavy",
+          "size": 0.05,
+          "color": "#FFE600",
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "shadow": 0.05,
+          "anchor": "top",
+          "margin": 0.1,
+          "maxChars": 12
+        },
+        "title": {
+          "font": "rounded-heavy",
+          "size": 0.08,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.13,
+          "shadow": 0.06,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "emphasis": {
+          "font": "rounded-heavy",
+          "size": 0.07,
+          "color": "#FFE600",
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "shadow": 0.06,
+          "anchor": "bottom",
+          "margin": 0.06,
+          "pop": true
+        },
+        "footnote": {
+          "font": "rounded",
+          "size": 0.022,
+          "color": "#E62E2E",
+          "box": "#FFFFFF",
+          "box_alpha": 0.92,
+          "pad": 0.4,
+          "anchor": "bottom",
+          "margin": 0.12
+        },
+        "chip": {
+          "font": "number",
+          "size": 0.06,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "anchor": "top",
+          "margin": 0.12,
+          "align": "left"
+        },
+        "name-tag": {
+          "font": "rounded",
+          "size": 0.028,
+          "color": "#111111",
+          "box": "#FFFFFF",
+          "box_alpha": 0.92,
+          "pad": 0.45,
+          "anchor": "bottom",
+          "margin": 0.3,
+          "align": "left"
+        },
+        "chapter": {
+          "font": "rounded-heavy",
+          "size": 0.065,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "shadow": 0.06,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "banner": {
+          "font": "rounded-heavy",
+          "size": 0.032,
+          "color": "#111111",
+          "box": "#FFE600",
+          "box_alpha": 1.0,
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.04,
+          "align": "left",
+          "persistent": true
+        },
+        "series": {
+          "font": "rounded",
+          "size": 0.022,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.05,
+          "anchor": "top",
+          "margin": 0.03,
+          "align": "left",
+          "persistent": true,
+          "opacity": 0.9
+        }
+      }
+    },
+    "bilingual-doc": {
+      "label": "Kusdream 流：中文主字幕 + 英文副字幕、人名職稱標籤、來源標註、排行卡",
+      "use_for": "跨文化 / 紀錄型 / 有外語對話的長片",
+      "subtitle": {
+        "font": "rounded",
+        "size": 0.04,
+        "color": "#FFFFFF",
+        "stroke": "#000000",
+        "stroke_w": 0.1,
+        "shadow": 0.04,
+        "box": null,
+        "anchor": "bottom",
+        "margin": 0.075,
+        "maxChars": 18,
+        "emphasis_color": "#FFE600",
+        "emphasis_scale": 1.0
+      },
+      "sub": {
+        "font": "rounded",
+        "size": 0.026,
+        "color": "#FFFFFF",
+        "stroke": "#000000",
+        "stroke_w": 0.08,
+        "box": null,
+        "gap": 0.004,
+        "opacity": 0.95
+      },
+      "cards": {
+        "hook-header": {
+          "font": "rounded-heavy",
+          "size": 0.045,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "anchor": "top",
+          "margin": 0.1
+        },
+        "title": {
+          "font": "gothic-black",
+          "size": 0.08,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "shadow": 0.06,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "emphasis": {
+          "font": "gothic-black",
+          "size": 0.09,
+          "color": "#FFE600",
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "anchor": "center",
+          "margin": 0.0,
+          "pop": true
+        },
+        "footnote": {
+          "font": "rounded",
+          "size": 0.02,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.05,
+          "anchor": "top",
+          "margin": 0.03,
+          "align": "right",
+          "opacity": 0.85
+        },
+        "chip": {
+          "font": "rounded",
+          "size": 0.026,
+          "color": "#111111",
+          "box": "#FFFFFF",
+          "box_alpha": 0.92,
+          "pad": 0.45,
+          "anchor": "top",
+          "margin": 0.06,
+          "align": "right"
+        },
+        "name-tag": {
+          "font": "rounded",
+          "size": 0.026,
+          "color": "#FFFFFF",
+          "box": "#000000",
+          "box_alpha": 0.78,
+          "pad": 0.5,
+          "anchor": "bottom",
+          "margin": 0.32,
+          "align": "left"
+        },
+        "chapter": {
+          "font": "gothic-black",
+          "size": 0.065,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.12,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "banner": {
+          "font": "rounded-heavy",
+          "size": 0.03,
+          "color": "#FFFFFF",
+          "box": "#E62E2E",
+          "box_alpha": 1.0,
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.04,
+          "align": "left",
+          "persistent": true
+        },
+        "series": {
+          "font": "rounded",
+          "size": 0.022,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.05,
+          "anchor": "top",
+          "margin": 0.03,
+          "align": "left",
+          "persistent": true
+        }
+      }
+    },
+    "soft-box": {
+      "label": "whatsub 英雄牆流：圓體白字 + 半透明黑底框（或品牌色底框），無描邊，乾淨質感",
+      "use_for": "美食 / 生活 / 品牌內容；畫面本身好看不想被字幕搶",
+      "subtitle": {
+        "font": "huninn",
+        "size": 0.038,
+        "color": "#FFFFFF",
+        "box": "#000000",
+        "box_alpha": 0.7,
+        "pad": 0.5,
+        "stroke": null,
+        "anchor": "bottom",
+        "margin": 0.08,
+        "maxChars": 14,
+        "emphasis_color": "#FFE600",
+        "emphasis_scale": 1.0
+      },
+      "sub": {
+        "font": "huninn",
+        "size": 0.026,
+        "color": "#FFFFFF",
+        "box": "#000000",
+        "box_alpha": 0.6,
+        "pad": 0.4,
+        "gap": 0.006
+      },
+      "cards": {
+        "hook-header": {
+          "font": "huninn",
+          "size": 0.036,
+          "color": "#111111",
+          "box": "#39FF14",
+          "box_alpha": 1.0,
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.1,
+          "persistent": true
+        },
+        "title": {
+          "font": "rounded-heavy",
+          "size": 0.07,
+          "color": "#111111",
+          "box": "#39FF14",
+          "box_alpha": 1.0,
+          "pad": 0.4,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "emphasis": {
+          "font": "rounded-heavy",
+          "size": 0.09,
+          "color": "#FFFFFF",
+          "box": "#004CFF",
+          "box_alpha": 1.0,
+          "pad": 0.35,
+          "anchor": "center",
+          "margin": 0.0,
+          "pop": true
+        },
+        "footnote": {
+          "font": "huninn",
+          "size": 0.022,
+          "color": "#FFFFFF",
+          "box": "#000000",
+          "box_alpha": 0.6,
+          "pad": 0.4,
+          "anchor": "bottom",
+          "margin": 0.04
+        },
+        "chip": {
+          "font": "huninn",
+          "size": 0.026,
+          "color": "#111111",
+          "box": "#FFFFFF",
+          "box_alpha": 0.92,
+          "pad": 0.45,
+          "anchor": "top",
+          "margin": 0.06,
+          "align": "right"
+        },
+        "name-tag": {
+          "font": "huninn",
+          "size": 0.026,
+          "color": "#FFFFFF",
+          "box": "#000000",
+          "box_alpha": 0.7,
+          "pad": 0.5,
+          "anchor": "bottom",
+          "margin": 0.3,
+          "align": "left"
+        },
+        "chapter": {
+          "font": "kai",
+          "size": 0.065,
+          "color": "#FFFFFF",
+          "box": "#000000",
+          "box_alpha": 0.55,
+          "pad": 0.5,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "banner": {
+          "font": "huninn",
+          "size": 0.03,
+          "color": "#111111",
+          "box": "#39FF14",
+          "box_alpha": 1.0,
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.04,
+          "align": "left",
+          "persistent": true
+        },
+        "series": {
+          "font": "huninn",
+          "size": 0.022,
+          "color": "#FFFFFF",
+          "box": "#000000",
+          "box_alpha": 0.5,
+          "pad": 0.4,
+          "anchor": "top",
+          "margin": 0.03,
+          "align": "left",
+          "persistent": true
+        }
+      }
+    },
+    "cinema-serif": {
+      "label": "壹加壹 / 紀錄片流：細白字幕極簡、宋體黑大標、楷體引言",
+      "use_for": "旅拍 / 器材 / 品牌故事；質感優先、少字卡",
+      "subtitle": {
+        "font": "rounded",
+        "size": 0.032,
+        "color": "#FFFFFF",
+        "stroke": "#000000",
+        "stroke_w": 0.06,
+        "shadow": 0.03,
+        "box": null,
+        "anchor": "bottom",
+        "margin": 0.055,
+        "maxChars": 20,
+        "emphasis_color": "#FFFFFF",
+        "emphasis_scale": 1.0
+      },
+      "sub": {
+        "font": "rounded",
+        "size": 0.024,
+        "color": "#FFFFFF",
+        "stroke": "#000000",
+        "stroke_w": 0.05,
+        "box": null,
+        "gap": 0.004,
+        "opacity": 0.85
+      },
+      "cards": {
+        "hook-header": {
+          "font": "serif-black",
+          "size": 0.045,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.06,
+          "anchor": "top",
+          "margin": 0.1
+        },
+        "title": {
+          "font": "serif-black",
+          "size": 0.085,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.05,
+          "shadow": 0.05,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "emphasis": {
+          "font": "serif-black",
+          "size": 0.08,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.05,
+          "anchor": "center",
+          "margin": 0.0,
+          "pop": true
+        },
+        "footnote": {
+          "font": "kai",
+          "size": 0.022,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.04,
+          "anchor": "bottom",
+          "margin": 0.03,
+          "align": "right",
+          "opacity": 0.8
+        },
+        "chip": {
+          "font": "kai",
+          "size": 0.026,
+          "color": "#FFFFFF",
+          "box": "#000000",
+          "box_alpha": 0.6,
+          "pad": 0.45,
+          "anchor": "top",
+          "margin": 0.06,
+          "align": "right"
+        },
+        "name-tag": {
+          "font": "kai",
+          "size": 0.026,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.04,
+          "anchor": "bottom",
+          "margin": 0.3,
+          "align": "left"
+        },
+        "chapter": {
+          "font": "serif-black",
+          "size": 0.07,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.04,
+          "anchor": "center",
+          "margin": 0.0
+        },
+        "banner": {
+          "font": "kai",
+          "size": 0.028,
+          "color": "#FFFFFF",
+          "box": "#000000",
+          "box_alpha": 0.6,
+          "pad": 0.5,
+          "anchor": "top",
+          "margin": 0.04,
+          "align": "left",
+          "persistent": true
+        },
+        "series": {
+          "font": "serif-black",
+          "size": 0.022,
+          "color": "#FFFFFF",
+          "stroke": "#000000",
+          "stroke_w": 0.04,
+          "anchor": "top",
+          "margin": 0.03,
+          "align": "left",
+          "persistent": true,
+          "opacity": 0.9
+        }
+      }
+    }
+  },
+  "card_kinds": {
+    "hook-header": "開頭鉤子標題（一盞流常駐整支；百靈果流只出現前 2 秒）",
+    "title": "開場大標 / 系列標題卡",
+    "emphasis": "情緒句 / 爆點：放大、變色、可帶 emoji（『矮』『炸掉了!』『因為只剩15分鐘了😡』）",
+    "footnote": "註腳 / 補充 / 來源（『(*我大約是7點17分抵達機場的)』『(計畫生育辦公室)』『影片來源：…』）",
+    "chip": "小標籤：價格、時間、地點、人名（右上 / 左上小白框）",
+    "name-tag": "人名 + 身份（Kusdream 每個人第一次出現時）",
+    "chapter": "長片章節卡",
+    "banner": "常駐角標（『精彩預告』『EP01』『導演POV』）",
+    "series": "節目名 / 集數（左上細小常駐）"
+  }
+}

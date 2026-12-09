@@ -1,0 +1,34 @@
+# ── monorepo root（kit/ 與 app/ 各自還有自己的 .gitignore）──
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# 內建 ffmpeg/ffprobe 靜態檔（各 40-75MB，不入庫；見 kit/bin 說明）
+kit/bin/ffmpeg
+kit/bin/ffprobe
+
+# 剪輯專案工作區（素材 / 中間檔 / 成品，體積與版權都不該進 repo）
+projects/
+_work/
+renders/
+*.mp4
+*.mov
+*.mkv
+*.mp3
+*.wav
+*.m4a
+*.png
+*.jpg
+*.jpeg
+!kit/knowledge/**/*.png
+
+# 個人化 / 金鑰
+app/.env
+kit/config.py
+kit/profiles/
+.claude/settings.local.json
+
+# 交接用 zip（HANDOVER.md）
+share/*.zip
+*.bak

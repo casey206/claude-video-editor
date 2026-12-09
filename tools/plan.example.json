@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "brief": "範例：20 秒直式旅拍快剪，跟著節奏切、活潑 vlog 字幕、結尾收在平靜畫面",
+  "mode": "short",
+  "output": { "aspect": "9:16", "width": 1080, "height": 1920, "fps": 30 },
+  "music": { "src": "/abs/path/bgm.mp3", "volume": 0.6, "duckUnderSpeech": true },
+  "segments": [
+    { "id": "seg-001", "src": "/abs/path/clip_a.mp4", "in": 12.4, "out": 14.9, "reason": "最有動態的畫面當鉤子" },
+    { "id": "seg-002", "src": "/abs/path/clip_b.mov", "in": 3.0,  "out": 5.5,  "speed": 1.25, "reason": "卡第 5 拍" },
+    { "id": "seg-003", "src": "/abs/path/clip_c.mp4", "in": 0.8,  "out": 4.3,  "volume": 0, "reason": "素材原音吵，靜音" },
+    { "id": "seg-004", "src": "/abs/path/photo.jpg",  "in": 0,    "out": 3,    "reason": "靜態照片可當 3 秒段" }
+  ],
+  "subtitles": [
+    { "id": "sub-001", "start": 0.0, "end": 2.4, "text": "這趟旅程我們去了三個地方", "style": "normal" },
+    { "id": "sub-002", "start": 2.5, "end": 4.9, "text": "第一站：龜山島", "style": "highlight", "template": "variety-yellow" }
+  ],
+  "cards": [
+    { "id": "card-001", "start": 0.0, "end": 2.0, "text": "龜山島一日", "kind": "opening-title", "template": "mega-impact" },
+    { "id": "card-002", "start": 10.0, "end": 12.0, "text": "海豚出現！", "kind": "emphasis", "template": "variety-shock" }
+  ],
+  "cover": { "sourceTime": 13.5, "title": "龜山島看海豚", "aspects": ["9:16", "1:1"] }
+}

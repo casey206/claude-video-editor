@@ -1,0 +1,36 @@
+{
+  "name": "monstercut",
+  "productName": "怪獸剪輯所 MonsterCut",
+  "version": "0.1.0",
+  "private": true,
+  "description": "地端 AI 自動剪片 + 剪映式時間軸編輯桌面 APP：丟入大量素材，用自然語言下剪輯指令，自動剪接、上繁中字幕、配樂、字卡，並可在時間軸上編輯。",
+  "main": "./out/main/index.js",
+  "author": "claude-video-editor contributors",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "start": "electron-vite preview"
+  },
+  "dependencies": {
+    "@google/genai": "^0.3.0",
+    "dotenv": "^17.4.2",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "opencc-js": "^1.0.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.0",
+    "electron-vite": "^2.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.23.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  }
+}

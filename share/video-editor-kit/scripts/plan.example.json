@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "brief": "範例：一人對鏡頭開箱短片，紅底白字常駐標題、數字強調、放大句、價格插卡、片尾 CTA",
+  "mode": "short",
+  "theme": "pov-red",
+  "output": { "aspect": "9:16", "width": 1080, "height": 1920, "fps": 30, "fit": "blur" },
+  "music": { "src": "/abs/path/bgm.mp3", "volume": 0.35, "duckUnderSpeech": true },
+  "segments": [
+    { "id": "seg-001", "src": "/abs/path/talk.mov", "in": 12.4, "out": 14.9, "reason": "全素材最強的一句當鉤子" },
+    { "id": "seg-002", "src": "/abs/path/talk.mov", "in": 20.1, "out": 23.0, "reason": "第一個賣點" },
+    { "id": "seg-003", "src": "/abs/path/broll.mp4", "in": 3.0, "out": 5.4, "speed": 1.25, "volume": 0, "reason": "產品特寫 b-roll，原音靜音" },
+    { "id": "seg-004", "src": "/abs/path/price.png", "in": 0, "out": 2.5, "reason": "價格截圖（圖片會 loop 成 2.5 秒）" },
+    { "id": "seg-005", "src": "/abs/path/work/cta/cta.mp4", "in": 0, "out": 4, "reason": "片尾 CTA（make_cta.py）" }
+  ],
+  "subtitles": [
+    { "id": "u001", "start": 0.0, "end": 2.5, "text": "這台3000塊投影機", "emphasis": ["3000"] },
+    { "id": "u002", "start": 2.5, "end": 4.2, "text": "我用了一個月" },
+    { "id": "u003", "start": 4.2, "end": 5.4, "text": "結論是真的值得", "style": "takeover", "variant": "yellow" }
+  ],
+  "cards": [
+    { "id": "c001", "start": 0, "end": 9.82, "text": "導演POV：3000 台幣的投影機能用嗎？", "kind": "hook-header", "label": "開箱" },
+    { "id": "c002", "start": 7.32, "end": 9.82, "text": "NT$2,990", "kind": "insert", "bg": "blur", "font": "number", "size": 0.16, "color": "#FFE600", "sub": "官方定價" }
+  ],
+  "cover": { "sourceTime": 1.2, "title": "3000 塊投影機", "aspects": ["9:16", "1:1"] }
+}
